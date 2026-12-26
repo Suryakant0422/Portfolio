@@ -102,11 +102,17 @@ export function VoiceAssistant() {
             window.open(site.resumeUrl, "_blank", "noopener");
             reply(command.reply);
             return;
-          case "navigate":
+          case "navigate": {
+            const section = command.target === "top" ? null : document.getElementById(command.target);
             if (command.target === "top") window.scrollTo({ top: 0 });
-            else document.getElementById(command.target)?.scrollIntoView({ block: "start" });
-            reply(command.reply);
-            return;
+            else if (section) section.scrollIntoView({ block: "start" });
+            // A hidden section (e.g. Projects with no real projects yet): let the AI answer.
+            if (command.target === "top" || section) {
+              reply(command.reply);
+              return;
+            }
+            break;
+          }
         }
       }
 

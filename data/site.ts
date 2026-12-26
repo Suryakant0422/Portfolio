@@ -3,6 +3,8 @@
  * Edit this file to change personal details — components read from here.
  */
 
+import { publishedProjects } from "./projects";
+
 export const site = {
   name: "Suryakant Lad",
   shortName: "Suryakant",
@@ -40,7 +42,9 @@ export const site = {
   ],
 } as const;
 
-export const navigation = [
+export const hasProjects = publishedProjects.length > 0;
+
+const allNavigation = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
@@ -48,6 +52,9 @@ export const navigation = [
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ] as const;
+
+// The Projects link is hidden while there are no real projects to show.
+export const navigation = allNavigation.filter((item) => item.href !== "#projects" || hasProjects);
 
 export const hero = {
   greeting: "Hi, I'm",
@@ -91,7 +98,7 @@ export const assistant = {
     "What's his tech stack?",
     "Tell me about his experience",
     "What's his biggest project?",
-    "Show projects",
+    "Show his skills",
     "How can I contact him?",
   ],
 };

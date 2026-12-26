@@ -1,5 +1,5 @@
 import { ArrowRight, Download, MapPin } from "lucide-react";
-import { hero, site } from "@/data/site";
+import { hero, hasProjects, site } from "@/data/site";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 
@@ -31,8 +31,8 @@ export function Hero() {
           <p className="mt-6 max-w-xl text-lg text-pretty text-muted">{hero.tagline}</p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
-            <ButtonLink href="#projects">
-              View Projects
+            <ButtonLink href={hasProjects ? "#projects" : "#work"}>
+              {hasProjects ? "View Projects" : "View My Work"}
               <ArrowRight className="size-4" aria-hidden="true" />
             </ButtonLink>
             <ButtonLink href={site.resumeUrl} variant="secondary" download>

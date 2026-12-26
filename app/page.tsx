@@ -5,6 +5,7 @@ import { Experience } from "@/components/sections/Experience";
 import { FeaturedWork } from "@/components/sections/FeaturedWork";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
+import { publishedProjects } from "@/data/projects";
 import { Skills } from "@/components/sections/Skills";
 
 export default function Home() {
@@ -15,7 +16,7 @@ export default function Home() {
       <Skills />
       <Experience />
       <FeaturedWork />
-      <Projects />
+      {publishedProjects.length > 0 && <Projects />}
       <Awards />
       <Contact />
     </>

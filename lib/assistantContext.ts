@@ -1,7 +1,7 @@
 import { recognitions } from "@/data/awards";
 import { featuredCaseStudy } from "@/data/caseStudy";
 import { experience } from "@/data/experience";
-import { projects } from "@/data/projects";
+import { publishedProjects } from "@/data/projects";
 import { about, site } from "@/data/site";
 import { skillGroups } from "@/data/skills";
 
@@ -38,8 +38,8 @@ function buildPortfolioFacts() {
   for (const b of cs.built) lines.push(`  • ${b}`);
   lines.push(`Tech: ${cs.tech.join(", ")}`);
 
-  // Skip placeholder projects that haven't been filled in yet.
-  const realProjects = projects.filter((p) => !p.title.startsWith("["));
+  // Placeholder projects that haven't been filled in yet are left out.
+  const realProjects = publishedProjects;
   if (realProjects.length > 0) {
     lines.push("", "Projects:");
     for (const p of realProjects) lines.push(`- ${p.title}: ${p.description} (${p.tags.join(", ")})`);

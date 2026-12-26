@@ -1,11 +1,17 @@
 import { Award, BadgeCheck } from "lucide-react";
 import { recognitions } from "@/data/awards";
+import { hasProjects } from "@/data/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 
 export function Awards() {
   return (
-    <Section id="awards" index="06" label="Recognition" title="Awards & certifications">
+    <Section
+      id="awards"
+      index={hasProjects ? "06" : "05"}
+      label="Recognition"
+      title="Awards & certifications"
+    >
       <ul className="grid gap-4 sm:grid-cols-2">
         {recognitions.map((item, i) => {
           const Icon = item.type === "award" ? Award : BadgeCheck;

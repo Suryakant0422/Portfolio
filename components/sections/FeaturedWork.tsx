@@ -5,6 +5,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { TagList } from "@/components/ui/Tag";
 
+// Impact figures still showing template text like "[X]" are hidden until filled in.
+const impact = cs.impact.filter((m) => !m.value.includes("["));
+
 function Block({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
@@ -45,19 +48,21 @@ export function FeaturedWork() {
 
           <div className="space-y-8">
             <ArchitectureDiagram caption={cs.diagramCaption} />
-            <Block label="Impact">
-              <dl className="grid grid-cols-3 gap-3">
-                {cs.impact.map((m) => (
-                  <div
-                    key={m.label}
-                    className="flex flex-col-reverse gap-1 rounded-lg border border-border p-3"
-                  >
-                    <dt className="text-xs text-muted">{m.label}</dt>
-                    <dd className="text-xl font-semibold">{m.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Block>
+            {impact.length > 0 && (
+              <Block label="Impact">
+                <dl className="grid grid-cols-3 gap-3">
+                  {impact.map((m) => (
+                    <div
+                      key={m.label}
+                      className="flex flex-col-reverse gap-1 rounded-lg border border-border p-3"
+                    >
+                      <dt className="text-xs text-muted">{m.label}</dt>
+                      <dd className="text-xl font-semibold">{m.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Block>
+            )}
           </div>
         </div>
       </Reveal>

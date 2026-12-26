@@ -26,7 +26,7 @@ export const skillGroups: SkillGroup[] = [
   {
     title: "Charts & 3D",
     icon: "charts",
-    skills: ["Chart.js", "Recharts","D3.js"],
+    skills: ["Chart.js", "Recharts", "D3.js"],
   },
   {
     title: "Backend",

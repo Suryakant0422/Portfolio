@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
-import { projects } from "@/data/projects";
+import { publishedProjects } from "@/data/projects";
 import { site } from "@/data/site";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -18,7 +18,7 @@ export function Projects() {
       intro="Side projects and experiments. More on my GitHub."
     >
       <ul className="grid gap-6 md:grid-cols-2">
-        {projects.map((project, i) => (
+        {publishedProjects.map((project, i) => (
           <li key={project.title}>
             <Reveal delay={i * 0.05} className="h-full">
               <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface">

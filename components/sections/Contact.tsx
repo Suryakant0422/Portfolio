@@ -1,5 +1,5 @@
 import { Mail } from "lucide-react";
-import { contact, site } from "@/data/site";
+import { contact, hasProjects, site } from "@/data/site";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Reveal } from "@/components/ui/Reveal";
@@ -13,7 +13,13 @@ const links = [
 
 export function Contact() {
   return (
-    <Section id="contact" index="07" label="Contact" title={contact.heading} intro={contact.blurb}>
+    <Section
+      id="contact"
+      index={hasProjects ? "07" : "06"}
+      label="Contact"
+      title={contact.heading}
+      intro={contact.blurb}
+    >
       <div className="grid gap-12 md:grid-cols-[1fr_2fr]">
         <Reveal>
           <ul className="space-y-3">
